@@ -59,15 +59,15 @@ export function CopyEmailButton() {
       type="button"
       onClick={handleCopy}
       aria-label={`Copy email address ${SITE_EMAIL}`}
-      className="group inline-flex cursor-pointer items-center gap-2 rounded border border-[#30363d] bg-[#161b22]/60 px-3 py-1.5 font-mono text-xs text-[#cdd6f4] transition-colors hover:border-[#89b4fa] hover:text-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+      className="group inline-flex cursor-pointer items-center gap-2 rounded border border-line-strong bg-surface/60 px-3 py-1.5 font-mono text-xs text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
     >
       <span>{SITE_EMAIL}</span>
-      <span className="text-[#a6adc8] transition-colors group-hover:text-[#89b4fa]">
+      <span className="text-muted transition-colors group-hover:text-accent">
         ·
       </span>
       <span
         aria-live="polite"
-        className={copied ? "text-[#89b4fa]" : "text-[#a6adc8] group-hover:text-[#89b4fa]"}
+        className={copied ? "text-accent" : "text-muted group-hover:text-accent"}
       >
         {copied ? "copied" : "copy"}
       </span>

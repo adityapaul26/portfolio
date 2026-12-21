@@ -54,11 +54,6 @@ export const INTRO_LINKS: SocialLink[] = [
     external: true,
   },
   { label: "X / Twitter", href: "https://x.com/adityapaul26", external: true },
-  {
-    label: "@adityapaul26.bsky.social",
-    href: "https://bsky.app/profile/adityapaul26.bsky.social",
-    external: true,
-  },
   { label: SITE_EMAIL, href: `mailto:${SITE_EMAIL}`, external: false },
   { label: "Resume PDF", href: "/resume.pdf", external: true },
 ];

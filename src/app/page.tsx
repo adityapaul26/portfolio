@@ -2,6 +2,7 @@ import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MoreProjects } from "@/components/MoreProjects";
 import { NowPlayingBox } from "@/components/NowPlayingBox";
 import { ProjectRow } from "@/components/ProjectRow";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   CORE_PROJECTS,
   EXPERIENCES,
@@ -16,20 +17,24 @@ import {
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-2xl px-6 py-12 sm:py-16">
-      <header className="space-y-8 border-b border-[#21262d] pb-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h1 className="font-display text-4xl font-normal leading-none tracking-tight sm:text-5xl">
-              <a
-                href="#"
-                className="text-[#cdd6f4] transition-colors hover:text-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
-              >
-                Aditya Paul
-              </a>
-            </h1>
-            <span className="font-mono text-sm text-[#a6adc8] sm:text-base">
-              @adityapaul26
-            </span>
+      <header className="space-y-7 border-b border-line pb-12">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="font-display text-4xl font-normal leading-none tracking-tight sm:text-5xl">
+                <a
+                  href="#"
+                  className="text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                >
+                  Aditya Paul
+                </a>
+              </h1>
+              <span className="font-mono text-sm text-muted sm:text-base">
+                @adityapaul26
+              </span>
+            </div>
+
+            <ThemeToggle />
           </div>
 
           <nav aria-label="Primary" className="flex flex-wrap items-center gap-5">
@@ -37,7 +42,7 @@ export default function Home() {
               <a
                 key={item.href}
                 href={item.href}
-                className="font-mono text-xs text-[#a6adc8] transition-colors hover:text-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+                className="font-mono text-xs text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
               >
                 {item.label}
               </a>
@@ -46,7 +51,7 @@ export default function Home() {
         </div>
 
         <div className="space-y-5">
-          <p className="text-[15px] leading-relaxed text-[#cdd6f4]">
+          <p className="text-[15px] leading-relaxed text-ink">
             {INTRO_BIO}
           </p>
 
@@ -60,7 +65,7 @@ export default function Home() {
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noopener noreferrer" : undefined}
-                  className="text-[#a6adc8] underline decoration-[#30363d] underline-offset-4 transition-colors hover:text-[#89b4fa] hover:decoration-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+                  className="text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
                 >
                   {link.label}
                 </a>
@@ -74,12 +79,12 @@ export default function Home() {
         <section id="projects" aria-labelledby="projects-heading">
           <h2
             id="projects-heading"
-            className="mb-4 font-mono text-xs tracking-wider text-[#a6adc8]"
+            className="mb-4 font-mono text-xs tracking-wider text-muted"
           >
             selected projects
           </h2>
 
-          <ul className="divide-y divide-[#21262d] border-t border-b border-[#21262d]">
+          <ul className="divide-y divide-line border-t border-b border-line">
             {CORE_PROJECTS.map((project) => (
               <ProjectRow key={project.title} project={project} />
             ))}
@@ -91,28 +96,28 @@ export default function Home() {
         <section id="experience" aria-labelledby="experience-heading">
           <h2
             id="experience-heading"
-            className="mb-4 font-mono text-xs tracking-wider text-[#a6adc8]"
+            className="mb-4 font-mono text-xs tracking-wider text-muted"
           >
             experience
           </h2>
 
-          <ul className="divide-y divide-[#21262d] border-t border-b border-[#21262d]">
+          <ul className="divide-y divide-line border-t border-b border-line">
             {EXPERIENCES.map((exp) => (
               <li key={exp.role} className="py-5">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <h3 className="text-[15px] font-medium text-[#cdd6f4]">
+                    <h3 className="text-[15px] font-medium text-ink">
                       {exp.role}
                     </h3>
-                    <span className="text-sm text-[#a6adc8]">
+                    <span className="text-sm text-muted">
                       · {exp.organization}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs text-[#a6adc8]">
+                  <span className="shrink-0 font-mono text-xs text-muted">
                     {exp.period}
                   </span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#a6adc8]">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {exp.summary}
                 </p>
               </li>
@@ -123,21 +128,21 @@ export default function Home() {
         <section id="stack" aria-labelledby="stack-heading">
           <h2
             id="stack-heading"
-            className="mb-4 font-mono text-xs tracking-wider text-[#a6adc8]"
+            className="mb-4 font-mono text-xs tracking-wider text-muted"
           >
             stack
           </h2>
 
-          <dl className="divide-y divide-[#21262d] border-t border-b border-[#21262d]">
+          <dl className="divide-y divide-line border-t border-b border-line">
             {STACK_ROWS.map((row) => (
               <div
                 key={row.category}
                 className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[180px_1fr] sm:items-baseline sm:gap-4"
               >
-                <dt className="font-mono text-xs text-[#a6adc8]">
+                <dt className="font-mono text-xs text-muted">
                   {row.category}
                 </dt>
-                <dd className="text-sm leading-relaxed text-[#cdd6f4]">
+                <dd className="text-sm leading-relaxed text-ink">
                   {row.items.join(", ")}
                 </dd>
               </div>
@@ -149,16 +154,16 @@ export default function Home() {
       <footer
         id="connect"
         aria-labelledby="connect-heading"
-        className="mt-16 border-t border-[#21262d] pt-10"
+        className="mt-16 border-t border-line pt-10"
       >
         <h2
           id="connect-heading"
-          className="mb-3 font-mono text-xs tracking-wider text-[#a6adc8]"
+          className="mb-3 font-mono text-xs tracking-wider text-muted"
         >
           connect
         </h2>
 
-        <p className="text-sm leading-relaxed text-[#cdd6f4]">
+        <p className="text-sm leading-relaxed text-ink">
           Always open to discussing backend systems, infrastructure roles, or
           open source.
         </p>
@@ -173,7 +178,7 @@ export default function Home() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#a6adc8] underline decoration-[#30363d] underline-offset-4 transition-colors hover:text-[#89b4fa] hover:decoration-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+                  className="text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
                 >
                   {link.label}
                 </a>
@@ -182,7 +187,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <p className="mt-10 font-mono text-xs text-[#a6adc8]">
+        <p className="mt-10 font-mono text-xs text-muted">
           © 2026 Aditya Paul · Kolkata, India
         </p>
       </footer>

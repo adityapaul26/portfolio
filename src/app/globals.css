@@ -8,11 +8,32 @@
   --border-subtle: #21262d;
   --border-muted: #30363d;
   --accent: #89b4fa;
+  --selection-bg: rgba(137, 180, 250, 0.22);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-primary: #fafbfc;
+  --bg-subtle: #f1f3f7;
+  --text-primary: #1f2328;
+  --text-muted: #5c5f77;
+  --border-subtle: #e5e7eb;
+  --border-muted: #cbd5e1;
+  --accent: #1e66f5;
+  --selection-bg: rgba(30, 102, 245, 0.16);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
+  --color-canvas: var(--bg-primary);
+  --color-surface: var(--bg-subtle);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-muted);
+  --color-accent: var(--accent);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-instrument-serif), Georgia, serif;
@@ -20,7 +41,6 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -34,11 +54,12 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 ::selection {
-  background-color: rgba(137, 180, 250, 0.22);
-  color: #cdd6f4;
+  background-color: var(--selection-bg);
+  color: var(--text-primary);
 }
 
 @keyframes eq-bar {

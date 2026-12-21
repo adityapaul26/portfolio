@@ -94,7 +94,7 @@ export function NowPlayingBox() {
         href={data?.profileUrl ?? "https://listenbrainz.org/user/lightangel26/"}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block rounded border border-[#21262d] bg-[#0d1117]/95 px-3.5 py-2.5 backdrop-blur-sm transition-colors duration-150 hover:border-[#30363d] hover:bg-[#161b22]/85 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+        className="group block rounded border border-line bg-canvas/95 px-3.5 py-2.5 backdrop-blur-sm transition-colors duration-150 hover:border-line-strong hover:bg-surface/85 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
       >
         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
           <div className="flex min-w-0 items-center gap-2">
@@ -103,43 +103,43 @@ export function NowPlayingBox() {
                 aria-hidden="true"
                 className="flex h-3 items-end gap-[2px]"
               >
-                <span className="w-[2px] animate-[eq-bar_0.9s_ease-in-out_infinite] rounded-full bg-[#89b4fa] motion-reduce:animate-none" />
-                <span className="w-[2px] animate-[eq-bar_0.7s_ease-in-out_0.2s_infinite] rounded-full bg-[#89b4fa] motion-reduce:animate-none" />
-                <span className="w-[2px] animate-[eq-bar_1.1s_ease-in-out_0.4s_infinite] rounded-full bg-[#89b4fa] motion-reduce:animate-none" />
+                <span className="w-[2px] animate-[eq-bar_0.9s_ease-in-out_infinite] rounded-full bg-accent motion-reduce:animate-none" />
+                <span className="w-[2px] animate-[eq-bar_0.7s_ease-in-out_0.2s_infinite] rounded-full bg-accent motion-reduce:animate-none" />
+                <span className="w-[2px] animate-[eq-bar_1.1s_ease-in-out_0.4s_infinite] rounded-full bg-accent motion-reduce:animate-none" />
               </span>
             ) : (
               <span
                 aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#a6adc8]/60"
+                className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-muted/60"
               />
             )}
             <span
-              className={`truncate ${isPlaying ? "text-[#89b4fa]" : "text-[#a6adc8]"}`}
+              className={`truncate ${isPlaying ? "text-accent" : "text-muted"}`}
             >
               {loading ? "syncing..." : statusLabel}
             </span>
           </div>
 
-          <span className="shrink-0 text-[#a6adc8] transition-colors group-hover:text-[#89b4fa]">
+          <span className="shrink-0 text-muted transition-colors group-hover:text-accent">
             lb ↗
           </span>
         </div>
 
         {loading ? (
           <div className="mt-2 flex items-center gap-2.5" aria-hidden="true">
-            <div className="h-10 w-10 shrink-0 animate-pulse rounded-sm bg-[#21262d]" />
+            <div className="h-10 w-10 shrink-0 animate-pulse rounded-sm bg-line" />
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#21262d]" />
-              <div className="h-3 w-1/2 animate-pulse rounded bg-[#21262d]" />
+              <div className="h-3.5 w-3/4 animate-pulse rounded bg-line" />
+              <div className="h-3 w-1/2 animate-pulse rounded bg-line" />
             </div>
           </div>
         ) : hasTrack && data?.track ? (
           <div className="mt-2 flex items-center gap-2.5">
             <div
-              className={`relative h-10 w-10 shrink-0 overflow-hidden border bg-[#161b22] transition-all duration-300 ${
+              className={`relative h-10 w-10 shrink-0 overflow-hidden border bg-surface transition-all duration-300 ${
                 isPlaying
-                  ? "animate-[spin_6s_linear_infinite] rounded-full border-[#30363d] ring-1 ring-inset ring-white/15 motion-reduce:animate-none"
-                  : "rounded-sm border-[#21262d]"
+                  ? "animate-[spin_6s_linear_infinite] rounded-full border-line-strong ring-1 ring-inset ring-ink/15 motion-reduce:animate-none"
+                  : "rounded-sm border-line"
               }`}
             >
               {showCover && coverUrl ? (
@@ -155,7 +155,7 @@ export function NowPlayingBox() {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="flex h-full w-full items-center justify-center text-[#a6adc8]/60"
+                  className="flex h-full w-full items-center justify-center text-muted/60"
                 >
                   <svg
                     viewBox="0 0 16 16"
@@ -170,7 +170,7 @@ export function NowPlayingBox() {
               {isPlaying && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 m-auto h-2.5 w-2.5 rounded-full border border-[#30363d] bg-[#0d1117] shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="pointer-events-none absolute inset-0 m-auto h-2.5 w-2.5 rounded-full border border-line-strong bg-canvas"
                 />
               )}
             </div>
@@ -178,7 +178,7 @@ export function NowPlayingBox() {
             <div className="min-w-0 flex-1">
               <p
                 title={data.track.name}
-                className="truncate text-xs font-medium text-[#cdd6f4] transition-colors group-hover:text-[#89b4fa]"
+                className="truncate text-xs font-medium text-ink transition-colors group-hover:text-accent"
               >
                 {data.track.name}
               </p>
@@ -188,7 +188,7 @@ export function NowPlayingBox() {
                     ? `${data.track.artist} — ${data.track.release}`
                     : data.track.artist
                 }
-                className="truncate text-[11px] text-[#a6adc8]"
+                className="truncate text-[11px] text-muted"
               >
                 {data.track.artist}
                 {data.track.release ? ` · ${data.track.release}` : ""}
@@ -196,7 +196,7 @@ export function NowPlayingBox() {
             </div>
           </div>
         ) : (
-          <p className="mt-1.5 truncate text-xs text-[#a6adc8]">
+          <p className="mt-1.5 truncate text-xs text-muted">
             {data?.username ?? "lightangel26"} · offline
           </p>
         )}
