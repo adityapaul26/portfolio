@@ -17,12 +17,19 @@ export default function Home() {
     <div className="mx-auto w-full max-w-2xl px-6 py-12 sm:py-16">
       <header className="space-y-8 border-b border-[#21262d] pb-12">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <a
-            href="#"
-            className="text-base font-semibold tracking-tight text-[#cdd6f4] transition-colors hover:text-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
-          >
-            Aditya Paul
-          </a>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="font-display text-4xl font-normal leading-none tracking-tight sm:text-5xl">
+              <a
+                href="#"
+                className="text-[#cdd6f4] transition-colors hover:text-[#89b4fa] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#89b4fa]"
+              >
+                Aditya Paul
+              </a>
+            </h1>
+            <span className="font-mono text-sm text-[#a6adc8] sm:text-base">
+              @adityapaul26
+            </span>
+          </div>
 
           <nav aria-label="Primary" className="flex flex-wrap items-center gap-5">
             {NAV_LINKS.map((item) => (
