@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ListenBrainzResponse } from "@/types/listenbrainz";
 
@@ -19,6 +20,7 @@ function formatRelativeTime(unixSeconds: number): string {
 export function NowPlayingBox() {
   const [data, setData] = useState<ListenBrainzResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failedCoverUrl, setFailedCoverUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -73,6 +75,8 @@ export function NowPlayingBox() {
 
   const isPlaying = data?.status === "playing";
   const hasTrack = Boolean(data?.track);
+  const coverUrl = data?.track?.coverUrl;
+  const showCover = Boolean(coverUrl && failedCoverUrl !== coverUrl);
   const statusLabel = isPlaying
     ? "listening now"
     : data?.status === "recent" && data.track?.listenedAt
@@ -84,7 +88,7 @@ export function NowPlayingBox() {
   return (
     <aside
       aria-label="ListenBrainz music status"
-      className="mt-10 w-full lg:fixed lg:bottom-5 lg:left-5 lg:z-40 lg:mt-0 lg:w-64"
+      className="mt-10 w-full lg:fixed lg:bottom-5 lg:left-5 lg:z-40 lg:mt-0 lg:w-68"
     >
       <a
         href={data?.profileUrl ?? "https://listenbrainz.org/user/lightangel26/"}
@@ -122,29 +126,61 @@ export function NowPlayingBox() {
         </div>
 
         {loading ? (
-          <div className="mt-2 space-y-1.5" aria-hidden="true">
-            <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#21262d]" />
-            <div className="h-3 w-1/2 animate-pulse rounded bg-[#21262d]" />
+          <div className="mt-2 flex items-center gap-2.5" aria-hidden="true">
+            <div className="h-9 w-9 shrink-0 animate-pulse rounded-sm bg-[#21262d]" />
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#21262d]" />
+              <div className="h-3 w-1/2 animate-pulse rounded bg-[#21262d]" />
+            </div>
           </div>
         ) : hasTrack && data?.track ? (
-          <div className="mt-1.5 min-w-0">
-            <p
-              title={data.track.name}
-              className="truncate text-xs font-medium text-[#cdd6f4] transition-colors group-hover:text-[#89b4fa]"
-            >
-              {data.track.name}
-            </p>
-            <p
-              title={
-                data.track.release
-                  ? `${data.track.artist} — ${data.track.release}`
-                  : data.track.artist
-              }
-              className="truncate text-[11px] text-[#a6adc8]"
-            >
-              {data.track.artist}
-              {data.track.release ? ` · ${data.track.release}` : ""}
-            </p>
+          <div className="mt-2 flex items-center gap-2.5">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-[#21262d] bg-[#161b22]">
+              {showCover && coverUrl ? (
+                <Image
+                  src={coverUrl}
+                  alt={`${data.track.name} cover`}
+                  width={36}
+                  height={36}
+                  unoptimized
+                  onError={() => setFailedCoverUrl(coverUrl)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="flex h-full w-full items-center justify-center text-[#a6adc8]/60"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    className="h-4 w-4"
+                  >
+                    <path d="M12 2.5v7.25a2.25 2.25 0 1 1-1.5-2.122V5.02l-5 1.11v4.62a2.25 2.25 0 1 1-1.5-2.122V4.5a.75.75 0 0 1 .588-.732l6.5-1.445A.75.75 0 0 1 12 2.5Z" />
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p
+                title={data.track.name}
+                className="truncate text-xs font-medium text-[#cdd6f4] transition-colors group-hover:text-[#89b4fa]"
+              >
+                {data.track.name}
+              </p>
+              <p
+                title={
+                  data.track.release
+                    ? `${data.track.artist} — ${data.track.release}`
+                    : data.track.artist
+                }
+                className="truncate text-[11px] text-[#a6adc8]"
+              >
+                {data.track.artist}
+                {data.track.release ? ` · ${data.track.release}` : ""}
+              </p>
+            </div>
           </div>
         ) : (
           <p className="mt-1.5 truncate text-xs text-[#a6adc8]">

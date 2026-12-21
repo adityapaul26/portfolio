@@ -5,6 +5,7 @@ export interface ListenBrainzTrack {
   artist: string;
   release?: string;
   listenedAt?: number;
+  coverUrl?: string;
 }
 
 export interface ListenBrainzResponse {
