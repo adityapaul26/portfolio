@@ -40,3 +40,13 @@ body {
   background-color: rgba(137, 180, 250, 0.22);
   color: #cdd6f4;
 }
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}

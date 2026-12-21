@@ -1,5 +1,6 @@
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MoreProjects } from "@/components/MoreProjects";
+import { NowPlayingBox } from "@/components/NowPlayingBox";
 import { ProjectRow } from "@/components/ProjectRow";
 import {
   CORE_PROJECTS,
@@ -185,6 +186,8 @@ export default function Home() {
           © 2026 Aditya Paul · Kolkata, India
         </p>
       </footer>
+
+      <NowPlayingBox />
     </div>
   );
 }
