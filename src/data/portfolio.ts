@@ -50,33 +50,28 @@ export const NAV_LINKS: NavLink[] = [
 
 export const INTRO_PARAGRAPHS: BioSegment[][] = [
   [
-    { text: "Hi, I'm a " },
+    { text: "I'm a " },
     {
-      text: "final-year Information Technology undergraduate",
+      text: "final-year IT undergraduate",
       highlight: true,
     },
     {
-      text: ", software developer, and curious mind deeply interested in backend engineering, Linux, and systems programming. I enjoy building things, exploring how they work under the hood, and occasionally breaking them just to figure out why. Most of my time goes into coding, experimenting with new technologies, and building things that are actually useful.",
+      text: " and software developer focused on backend engineering, Linux, and systems programming — exploring how things work under the hood (and occasionally breaking them to find out why).",
     },
   ],
   [
-    {
-      text: "I've been involved in open-source development as a Project Admin at ",
-    },
+    { text: "I've been a Project Admin at " },
     { text: "GirlScript Summer of Code", highlight: true },
-    {
-      text: " 2026, and have built projects ranging from an interactive algorithm visualizer to my own Unix shell and CLI tools. Also shortlisted for the Prototype Development Phase of the ",
-    },
+    { text: " 2026, was shortlisted for the " },
     { text: "AWS AI for Bharat", highlight: true },
-    { text: " Hackathon." },
-  ],
-  [
-    { text: "Currently, I'm an incoming Systems Engineer at " },
+    {
+      text: " Hackathon prototype phase, and built projects ranging from an algorithm visualizer to my own Unix shell and CLI tools. Incoming Systems Engineer at ",
+    },
     { text: "TCS (Prime)", highlight: true },
     { text: " and a " },
     { text: "Cognizant", highlight: true },
     {
-      text: " GenC Next select. Outside of building things, you'll probably find me solving DSA problems, tinkering with Linux, or going down a rabbit hole trying to understand how something works under the hood.",
+      text: " GenC Next select — outside of building, I'm usually solving DSA problems or tinkering with Linux.",
     },
   ],
 ];
