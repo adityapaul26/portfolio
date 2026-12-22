@@ -7,8 +7,8 @@ import {
   CORE_PROJECTS,
   EXPERIENCES,
   FOOTER_LINKS,
-  INTRO_BIO,
   INTRO_LINKS,
+  INTRO_PARAGRAPHS,
   MORE_PROJECTS,
   NAV_LINKS,
   STACK_ROWS,
@@ -51,9 +51,24 @@ export default function Home() {
         </div>
 
         <div className="space-y-5">
-          <p className="text-[15px] leading-relaxed text-ink">
-            {INTRO_BIO}
-          </p>
+          <div className="space-y-3.5 text-[15px] leading-relaxed text-muted">
+            {INTRO_PARAGRAPHS.map((segments, index) => (
+              <p key={index}>
+                {segments.map((segment, segIndex) =>
+                  segment.highlight ? (
+                    <span
+                      key={segIndex}
+                      className="font-medium text-emphasis"
+                    >
+                      {segment.text}
+                    </span>
+                  ) : (
+                    <span key={segIndex}>{segment.text}</span>
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
 
           <ul
             aria-label="Social and contact links"

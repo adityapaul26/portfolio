@@ -4,6 +4,7 @@
   --bg-primary: #0d1117;
   --bg-subtle: #161b22;
   --text-primary: #cdd6f4;
+  --text-emphasis: #ffffff;
   --text-muted: #a6adc8;
   --border-subtle: #21262d;
   --border-muted: #30363d;
@@ -16,6 +17,7 @@ html.light {
   --bg-primary: #fafbfc;
   --bg-subtle: #f1f3f7;
   --text-primary: #1f2328;
+  --text-emphasis: #0d1117;
   --text-muted: #5c5f77;
   --border-subtle: #e5e7eb;
   --border-muted: #cbd5e1;
@@ -30,6 +32,7 @@ html.light {
   --color-canvas: var(--bg-primary);
   --color-surface: var(--bg-subtle);
   --color-ink: var(--text-primary);
+  --color-emphasis: var(--text-emphasis);
   --color-muted: var(--text-muted);
   --color-line: var(--border-subtle);
   --color-line-strong: var(--border-muted);
