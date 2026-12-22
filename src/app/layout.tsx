@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -28,8 +29,12 @@ const siteDescription =
   "Backend-focused developer and 4th-year IT undergrad at Techno Main Salt Lake (Kolkata, India). Interested in cloud infrastructure, Linux internals, low-level system performance, and developer tooling.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: siteTitle,
   description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   authors: [{ name: "Aditya Paul", url: "https://github.com/adityapaul26" }],
   keywords: [
     "Aditya Paul",
