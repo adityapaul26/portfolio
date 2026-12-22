@@ -54,6 +54,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     creator: "@adityapaul26",
   },
+  verification: {
+    google: "uJptbF1odOnJgumm4OU-g1ZAbqn8gCO6_rpKRGrFPhk",
+  },
 };
 
 const themeInitScript = `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.add("light")}}catch{}`;
