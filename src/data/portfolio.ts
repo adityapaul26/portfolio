@@ -44,7 +44,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const INTRO_BIO =
-  "Backend-focused developer and 4th-year IT undergrad at Techno Main Salt Lake (Kolkata, India). Interested in cloud infrastructure, Linux internals, low-level system performance, and building developer tooling — iterating and automating on repeat.";
+  "Hi, I'm a final-year Information Technology undergraduate, software developer, and curious mind deeply interested in backend engineering, Linux, and systems programming. I enjoy building things, exploring how they work under the hood, and occasionally breaking them just to figure out why. Most of my time goes into coding, experimenting with new technologies, and building things that are actually useful.";
 
 export const INTRO_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/adityapaul26", external: true },

@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
 
 const siteTitle = "Aditya Paul — Backend & Systems Developer";
 const siteDescription =
-  "Backend-focused developer and 4th-year IT undergrad at Techno Main Salt Lake (Kolkata, India). Interested in cloud infrastructure, Linux internals, low-level system performance, and developer tooling.";
+  "Final-year Information Technology undergraduate and software developer deeply interested in backend engineering, Linux, and systems programming.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
