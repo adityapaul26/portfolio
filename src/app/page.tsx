@@ -1,4 +1,5 @@
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { KolkataClock } from "@/components/KolkataClock";
 import { MoreProjects } from "@/components/MoreProjects";
 import { NowPlayingBox } from "@/components/NowPlayingBox";
 import { ProjectRow } from "@/components/ProjectRow";
@@ -37,17 +38,21 @@ export default function Home() {
             <ThemeToggle />
           </div>
 
-          <nav aria-label="Primary" className="flex flex-wrap items-center gap-5">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="font-mono text-xs text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <nav aria-label="Primary" className="flex flex-wrap items-center gap-5">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="font-mono text-xs text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <KolkataClock />
+          </div>
         </div>
 
         <div className="space-y-5">
