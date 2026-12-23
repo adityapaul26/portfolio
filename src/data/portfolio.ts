@@ -85,7 +85,11 @@ export const INTRO_LINKS: SocialLink[] = [
   },
   { label: "X / Twitter", href: "https://x.com/adityapaul26", external: true },
   { label: SITE_EMAIL, href: `mailto:${SITE_EMAIL}`, external: false },
-  { label: "Resume PDF", href: "/resume.pdf", external: true },
+  {
+    label: "Resume PDF",
+    href: "https://drive.google.com/file/d/1aolxybWc25q28MR9bafdA-SfYwYtK0-d/view?usp=sharing",
+    external: true,
+  },
 ];
 
 export const CORE_PROJECTS: ProjectItem[] = [

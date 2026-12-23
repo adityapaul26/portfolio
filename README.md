@@ -33,7 +33,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
   ```env
   LISTENBRAINZ_USERNAME=lightangel26
   ```
-- **Resume PDF:** Place your resume at `public/resume.pdf` to serve the `/resume.pdf` link in the intro section.
 
 ## Project Structure
 
