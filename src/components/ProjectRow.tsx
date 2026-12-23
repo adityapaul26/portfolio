@@ -15,19 +15,21 @@ export function ProjectRow({ project }: ProjectRowProps) {
           <span className="text-sm text-muted">{project.category}</span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 font-mono text-xs">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-            >
-              {link.label} ↗
-            </a>
-          ))}
-        </div>
+        {project.links.length > 0 && (
+          <div className="flex shrink-0 items-center gap-3 font-mono text-xs">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       <p className="mt-2 text-sm leading-relaxed text-muted">

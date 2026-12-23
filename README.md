@@ -7,7 +7,7 @@ Minimal, high-contrast single-page developer portfolio for **Aditya Paul** (`adi
 - **Editorial Single-Column Layout** — Centered `max-w-2xl` design with crisp hairline dividers and generous vertical spacing.
 - **Dark & Light Themes** — Catppuccin-inspired dark default (`#0d1117`) and light mode (`#fafbfc`) with a header toggle and `localStorage` persistence without flash on load.
 - **ListenBrainz Now-Playing Widget** — Corner status box fetching live listening data via `/api/listenbrainz` (`/playing-now` with fallback to `/listens?count=1`), displaying a spinning CD disc thumbnail while playing and Cover Art Archive / iTunes artwork lookup.
-- **Interactive Polish** — Expandable secondary projects list (`CPBuddy`, `Inkspire`) and one-click email copy with inline `"copied"` feedback.
+- **Interactive Polish** — Expandable secondary projects list (`CPBuddy`, `pingu`) and one-click email copy with inline `"copied"` feedback.
 
 ## Tech Stack
 

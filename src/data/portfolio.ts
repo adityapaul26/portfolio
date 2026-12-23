@@ -96,6 +96,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       "Modern, high-fidelity algorithm visualizer demystifying sorting and graph traversal logic through real-time canvas animations.",
     tags: ["JavaScript", "HTML5 Canvas", "Algorithms"],
     links: [
+      { label: "Live", href: "https://algo-scope-virid.vercel.app/" },
       { label: "Source", href: "https://github.com/algoscope-hq/AlgoScope" },
     ],
   },
@@ -121,6 +122,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       "Puppeteer",
     ],
     links: [
+      { label: "Live", href: "https://skillens-hq.vercel.app/" },
       { label: "Source", href: "https://github.com/adityapaul26/Skillens" },
     ],
   },
@@ -174,14 +176,12 @@ export const MORE_PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    title: "Inkspire",
-    category: "MVC Blogging Portal",
+    title: "pingu",
+    category: "Android Image Viewer & Quick-Edit Utility",
     summary:
-      "Server-rendered MVC blogging platform built with Node.js, Express, MongoDB, and EJS templates.",
-    tags: ["Node.js", "Express", "MongoDB", "EJS"],
-    links: [
-      { label: "Source", href: "https://github.com/adityapaul26/inkspire" },
-    ],
+      "Lightweight Android image viewer and quick-edit utility built with Kotlin, Jetpack Compose, and Material 3 (~1.5 MB release APK).",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3"],
+    links: [{ label: "Source", href: "https://github.com/adityapaul26/Pingu" }],
   },
 ];
 
@@ -191,7 +191,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "GirlScript Summer of Code (GSSoC '26)",
     period: "2026",
     summary:
-      "Orchestrating open-source development for AlgoScope: reviewed and merged 210+ pull requests across 97+ contributors, maintaining code quality and architectural consistency (150+ forks, 46+ stars).",
+      "Orchestrating open-source development for AlgoScope: reviewed and merged 210+ pull requests across 97+ contributors, maintaining code quality and architectural consistency (165+ forks, 46+ stars).",
   },
 ];
 
