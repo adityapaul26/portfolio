@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BackToTop } from "@/components/BackToTop";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { KolkataClock } from "@/components/KolkataClock";
@@ -22,18 +23,27 @@ export default function Home() {
       <header className="space-y-7 border-b border-line pb-12">
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="font-display text-4xl font-normal leading-none tracking-tight sm:text-5xl">
-                <a
-                  href="#"
-                  className="text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-                >
-                  Aditya Paul
-                </a>
-              </h1>
-              <span className="font-mono text-sm text-muted sm:text-base">
-                @adityapaul26
-              </span>
+            <div className="flex min-w-0 items-center gap-3">
+              <Image
+                src="/thorfinn.png"
+                alt="Thorfinn profile picture"
+                width={56}
+                height={56}
+                className="h-14 w-14 shrink-0 rounded-full border border-line object-cover"
+              />
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h1 className="font-display text-4xl font-normal leading-none tracking-tight sm:text-5xl">
+                  <a
+                    href="#"
+                    className="text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                  >
+                    Aditya Paul
+                  </a>
+                </h1>
+                <span className="font-mono text-sm text-muted sm:text-base">
+                  @adityapaul26
+                </span>
+              </div>
             </div>
 
             <ThemeToggle />
