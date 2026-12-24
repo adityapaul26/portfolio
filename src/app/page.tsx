@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/BackToTop";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { KolkataClock } from "@/components/KolkataClock";
 import { MoreProjects } from "@/components/MoreProjects";
@@ -213,6 +214,7 @@ export default function Home() {
       </footer>
 
       <NowPlayingBox />
+      <BackToTop />
     </div>
   );
 }
